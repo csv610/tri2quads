@@ -6,6 +6,12 @@ uniform triangular-grid generator, unit tests, and a lightweight benchmark.
 
 ![Perfect matching concept](docs/perfect_matching.svg)
 
+For a concrete example, the following diagram shows a 4×3 grid containing 24
+triangles, its dual graph and matching, and the resulting 12-quadrilateral
+mesh:
+
+![24-triangle example](docs/example_24_triangles.svg)
+
 In graph theory, a matching is a collection of edges that do not share any
 vertices. A perfect matching is a matching that covers every graph vertex
 exactly once. Here, each graph vertex represents one triangle and each graph

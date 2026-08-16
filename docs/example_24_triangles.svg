@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" role="img" aria-labelledby="title desc">
+  <title id="title">Twenty-four triangle mesh, dual graph, and quad mesh</title>
+  <desc id="desc">A four by three grid contains 24 triangles. The center panel shows the 24-node dual graph and highlighted matching edges. The right panel shows the resulting 12 quadrilaterals.</desc>
+  <defs>
+    <style>
+      .title { font: 700 27px sans-serif; fill: #172033; }
+      .heading { font: 700 19px sans-serif; fill: #172033; }
+      .label { font: 15px sans-serif; fill: #354052; }
+      .small { font: 13px sans-serif; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #d7deea; stroke-width: 2; }
+      .mesh-line { stroke: #64748b; stroke-width: 1.5; fill: none; }
+      .diag { stroke: #94a3b8; stroke-width: 1.2; }
+      .triangle-a { fill: #dbeafe; }
+      .triangle-b { fill: #ffedd5; }
+      .quad-a { fill: #d1fae5; stroke: #208542; stroke-width: 2; }
+      .quad-b { fill: #dcfce7; stroke: #208542; stroke-width: 2; }
+      .dual-edge { stroke: #a8b3c2; stroke-width: 1.5; }
+      .match { stroke: #7c3aed; stroke-width: 4; }
+      .node-a { fill: #60a5fa; stroke: #1d4ed8; stroke-width: 1.5; }
+      .node-b { fill: #fbbf24; stroke: #b45309; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1400" height="560" fill="white"/>
+  <text x="700" y="38" text-anchor="middle" class="title">24 triangles → dual graph matching → 12 quads</text>
+
+  <rect x="25" y="65" width="410" height="430" rx="14" class="panel"/>
+  <rect x="465" y="65" width="470" height="430" rx="14" class="panel"/>
+  <rect x="865" y="65" width="510" height="430" rx="14" class="panel"/>
+
+  <text x="230" y="99" text-anchor="middle" class="heading">Input triangular mesh</text>
+  <text x="230" y="120" text-anchor="middle" class="small">4 × 3 cells = 24 triangles</text>
+
+  <!-- 4 x 3 cells, each split along the same diagonal -->
+  <g transform="translate(65,145)">
+    <polygon points="0,0 70,0 70,70" class="triangle-a"/><polygon points="0,0 70,70 0,70" class="triangle-b"/>
+    <polygon points="70,0 140,0 140,70" class="triangle-a"/><polygon points="70,0 140,70 70,70" class="triangle-b"/>
+    <polygon points="140,0 210,0 210,70" class="triangle-a"/><polygon points="140,0 210,70 140,70" class="triangle-b"/>
+    <polygon points="210,0 280,0 280,70" class="triangle-a"/><polygon points="210,0 280,70 210,70" class="triangle-b"/>
+    <polygon points="0,70 70,70 70,140" class="triangle-a"/><polygon points="0,70 70,140 0,140" class="triangle-b"/>
+    <polygon points="70,70 140,70 140,140" class="triangle-a"/><polygon points="70,70 140,140 70,140" class="triangle-b"/>
+    <polygon points="140,70 210,70 210,140" class="triangle-a"/><polygon points="140,70 210,140 140,140" class="triangle-b"/>
+    <polygon points="210,70 280,70 280,140" class="triangle-a"/><polygon points="210,70 280,140 210,140" class="triangle-b"/>
+    <polygon points="0,140 70,140 70,210" class="triangle-a"/><polygon points="0,140 70,210 0,210" class="triangle-b"/>
+    <polygon points="70,140 140,140 140,210" class="triangle-a"/><polygon points="70,140 140,210 70,210" class="triangle-b"/>
+    <polygon points="140,140 210,140 210,210" class="triangle-a"/><polygon points="140,140 210,210 140,210" class="triangle-b"/>
+    <polygon points="210,140 280,140 280,210" class="triangle-a"/><polygon points="210,140 280,210 210,210" class="triangle-b"/>
+    <path d="M0 0H280V210H0Z M70 0V210 M140 0V210 M210 0V210 M0 70H280 M0 140H280" class="mesh-line"/>
+    <path d="M0 0L70 70 M70 0L140 70 M140 0L210 70 M210 0L280 70 M0 70L70 140 M70 70L140 140 M140 70L210 140 M210 70L280 140 M0 140L70 210 M70 140L140 210 M140 140L210 210 M210 140L280 210" class="diag"/>
+  </g>
+  <text x="230" y="405" text-anchor="middle" class="label">Each triangle is a graph vertex</text>
+  <circle cx="145" cy="438" r="6" fill="#60a5fa"/><text x="158" y="443" class="small">triangle A</text>
+  <circle cx="245" cy="438" r="6" fill="#fbbf24"/><text x="258" y="443" class="small">triangle B</text>
+
+  <text x="650" y="99" text-anchor="middle" class="heading">Dual graph and matching</text>
+  <text x="650" y="120" text-anchor="middle" class="small">Edges connect triangles sharing a mesh edge</text>
+
+  <!-- dual graph: 12 cells, two nodes per cell -->
+  <g transform="translate(515,155)">
+    <!-- adjacency edges inside cells and between neighboring cells -->
+    <path d="M18 18L42 42 M88 18L112 42 M158 18L182 42 M228 18L252 42 M18 88L42 112 M88 88L112 112 M158 88L182 112 M228 88L252 112 M18 158L42 182 M88 158L112 182 M158 158L182 182 M228 158L252 182" class="match"/>
+    <path d="M42 42L88 18 M112 42L158 18 M182 42L228 18 M42 112L88 88 M112 112L158 88 M182 112L228 88 M42 182L88 158 M112 182L158 158 M182 182L228 158 M18 88L18 42 M88 88L88 42 M158 88L158 42 M228 88L228 42 M18 158L18 112 M88 158L88 112 M158 158L158 112 M228 158L228 112" class="dual-edge"/>
+    <g class="node-a"><circle cx="18" cy="18" r="7"/><circle cx="88" cy="18" r="7"/><circle cx="158" cy="18" r="7"/><circle cx="228" cy="18" r="7"/><circle cx="18" cy="88" r="7"/><circle cx="88" cy="88" r="7"/><circle cx="158" cy="88" r="7"/><circle cx="228" cy="88" r="7"/><circle cx="18" cy="158" r="7"/><circle cx="88" cy="158" r="7"/><circle cx="158" cy="158" r="7"/><circle cx="228" cy="158" r="7"/></g>
+    <g class="node-b"><circle cx="42" cy="42" r="7"/><circle cx="112" cy="42" r="7"/><circle cx="182" cy="42" r="7"/><circle cx="252" cy="42" r="7"/><circle cx="42" cy="112" r="7"/><circle cx="112" cy="112" r="7"/><circle cx="182" cy="112" r="7"/><circle cx="252" cy="112" r="7"/><circle cx="42" cy="182" r="7"/><circle cx="112" cy="182" r="7"/><circle cx="182" cy="182" r="7"/><circle cx="252" cy="182" r="7"/></g>
+  </g>
+  <text x="650" y="405" text-anchor="middle" class="label">Purple edges form a matching</text>
+  <text x="650" y="430" text-anchor="middle" class="small">24 nodes covered exactly once → 12 matched pairs</text>
+  <line x1="570" y1="460" x2="600" y2="460" class="match"/><text x="610" y="465" class="small">matched adjacency</text>
+  <line x1="740" y1="460" x2="770" y2="460" class="dual-edge"/><text x="780" y="465" class="small">other dual edge</text>
+
+  <text x="1120" y="99" text-anchor="middle" class="heading">Quad mesh output</text>
+  <text x="1120" y="120" text-anchor="middle" class="small">Each matched pair becomes one quad</text>
+  <g transform="translate(925,155)">
+    <path d="M0 0H360V270H0Z M90 0V270 M180 0V270 M270 0V270 M0 90H360 M0 180H360" class="quad-a"/>
+    <path d="M0 0H360V270H0Z M90 0V270 M180 0V270 M270 0V270 M0 90H360 M0 180H360" fill="none" class="quad-b"/>
+  </g>
+  <text x="1120" y="455" text-anchor="middle" class="label">12 quadrilaterals</text>
+  <text x="1120" y="478" text-anchor="middle" class="small">No triangle is used more than once</text>
+</svg>
