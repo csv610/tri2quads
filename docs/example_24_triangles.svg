@@ -24,7 +24,7 @@
   <text x="700" y="38" text-anchor="middle" class="title">24 triangles → dual graph matching → 12 quads</text>
 
   <rect x="25" y="65" width="410" height="430" rx="14" class="panel"/>
-  <rect x="465" y="65" width="470" height="430" rx="14" class="panel"/>
+  <rect x="445" y="65" width="380" height="430" rx="14" class="panel"/>
   <rect x="865" y="65" width="510" height="430" rx="14" class="panel"/>
 
   <text x="230" y="99" text-anchor="middle" class="heading">Input triangular mesh</text>
@@ -57,11 +57,13 @@
   <!-- dual graph: 12 cells, two nodes per cell -->
   <g transform="translate(515,155)">
     <!-- adjacency edges inside cells and between neighboring cells -->
-    <path d="M18 18L42 42 M88 18L112 42 M158 18L182 42 M228 18L252 42 M18 88L42 112 M88 88L112 112 M158 88L182 112 M228 88L252 112 M18 158L42 182 M88 158L112 182 M158 158L182 182 M228 158L252 182" class="match"/>
-    <!-- Cross-cell dual adjacencies for the common lower-left to upper-right diagonal. -->
-    <path d="M18 18L112 42 M88 18L182 42 M158 18L252 42 M18 88L112 112 M88 88L182 112 M158 88L252 112 M18 158L112 182 M88 158L182 182 M158 158L252 182 M42 42L18 88 M112 42L88 88 M182 42L158 88 M252 42L228 88 M42 112L18 158 M112 112L88 158 M182 112L158 158 M252 112L228 158" class="dual-edge"/>
-    <g class="node-a"><circle cx="18" cy="18" r="7"/><circle cx="88" cy="18" r="7"/><circle cx="158" cy="18" r="7"/><circle cx="228" cy="18" r="7"/><circle cx="18" cy="88" r="7"/><circle cx="88" cy="88" r="7"/><circle cx="158" cy="88" r="7"/><circle cx="228" cy="88" r="7"/><circle cx="18" cy="158" r="7"/><circle cx="88" cy="158" r="7"/><circle cx="158" cy="158" r="7"/><circle cx="228" cy="158" r="7"/></g>
-    <g class="node-b"><circle cx="42" cy="42" r="7"/><circle cx="112" cy="42" r="7"/><circle cx="182" cy="42" r="7"/><circle cx="252" cy="42" r="7"/><circle cx="42" cy="112" r="7"/><circle cx="112" cy="112" r="7"/><circle cx="182" cy="112" r="7"/><circle cx="252" cy="112" r="7"/><circle cx="42" cy="182" r="7"/><circle cx="112" cy="182" r="7"/><circle cx="182" cy="182" r="7"/><circle cx="252" cy="182" r="7"/></g>
+    <!-- One purple edge pairs the two triangles in every primal cell. -->
+    <path d="M23 23L46 46 M93 23L116 46 M163 23L186 46 M233 23L256 46 M23 93L46 116 M93 93L116 116 M163 93L186 116 M233 93L256 116 M23 163L46 186 M93 163L116 186 M163 163L186 186 M233 163L256 186" class="match"/>
+    <!-- Cross-cell dual adjacencies. Every path corresponds to one shared primal edge. -->
+    <path d="M46 46L93 23 M116 46L163 23 M186 46L233 23 M46 116L93 93 M116 116L163 93 M186 116L233 93 M46 186L93 163 M116 186L163 163 M186 186L233 163 M23 93L46 46 M93 93L116 46 M163 93L186 46 M233 93L256 46 M23 163L46 116 M93 163L116 116 M163 163L186 116 M233 163L256 116" class="dual-edge"/>
+    <!-- Blue nodes are lower-right triangles; gold nodes are upper-left triangles. -->
+    <g class="node-a"><circle cx="46" cy="46" r="7"/><circle cx="116" cy="46" r="7"/><circle cx="186" cy="46" r="7"/><circle cx="256" cy="46" r="7"/><circle cx="46" cy="116" r="7"/><circle cx="116" cy="116" r="7"/><circle cx="186" cy="116" r="7"/><circle cx="256" cy="116" r="7"/><circle cx="46" cy="186" r="7"/><circle cx="116" cy="186" r="7"/><circle cx="186" cy="186" r="7"/><circle cx="256" cy="186" r="7"/></g>
+    <g class="node-b"><circle cx="23" cy="23" r="7"/><circle cx="93" cy="23" r="7"/><circle cx="163" cy="23" r="7"/><circle cx="233" cy="23" r="7"/><circle cx="23" cy="93" r="7"/><circle cx="93" cy="93" r="7"/><circle cx="163" cy="93" r="7"/><circle cx="233" cy="93" r="7"/><circle cx="23" cy="163" r="7"/><circle cx="93" cy="163" r="7"/><circle cx="163" cy="163" r="7"/><circle cx="233" cy="163" r="7"/></g>
   </g>
   <text x="650" y="405" text-anchor="middle" class="label">Purple edges form a matching</text>
   <text x="650" y="430" text-anchor="middle" class="small">Interior triangle nodes have degree 3; boundary nodes have degree 1 or 2</text>
