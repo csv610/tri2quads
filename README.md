@@ -4,6 +4,8 @@ Tri2Quads converts triangular surface meshes into quad-dominant meshes using
 maximum-cardinality matching on the mesh dual graph. It also includes a
 uniform triangular-grid generator, unit tests, and a lightweight benchmark.
 
+![Perfect matching concept](docs/perfect_matching.svg)
+
 In graph theory, a matching is a collection of edges that do not share any
 vertices. A perfect matching is a matching that covers every graph vertex
 exactly once. Here, each graph vertex represents one triangle and each graph
