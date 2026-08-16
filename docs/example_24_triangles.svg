@@ -16,8 +16,7 @@
       .quad-b { fill: #dcfce7; stroke: #208542; stroke-width: 2; }
       .dual-edge { stroke: #a8b3c2; stroke-width: 1.5; }
       .match { stroke: #7c3aed; stroke-width: 4; }
-      .node-a { fill: #60a5fa; stroke: #1d4ed8; stroke-width: 1.5; }
-      .node-b { fill: #fbbf24; stroke: #b45309; stroke-width: 1.5; }
+      .node-a, .node-b { fill: #2563eb; stroke: #ffffff; stroke-width: 2; }
     </style>
   </defs>
   <rect width="1400" height="560" fill="white"/>
@@ -51,8 +50,8 @@
   <circle cx="145" cy="438" r="6" fill="#60a5fa"/><text x="158" y="443" class="small">triangle A</text>
   <circle cx="245" cy="438" r="6" fill="#fbbf24"/><text x="258" y="443" class="small">triangle B</text>
 
-  <text x="650" y="99" text-anchor="middle" class="heading">Dual graph on the primal mesh</text>
-  <text x="650" y="120" text-anchor="middle" class="small">Nodes are triangle centroids; edges cross shared primal edges</text>
+  <text x="650" y="99" text-anchor="middle" class="heading">Input mesh with dual graph overlay</text>
+  <text x="650" y="120" text-anchor="middle" class="small">Every blue node is a triangle centroid</text>
 
   <!-- dual graph: 12 cells, two nodes per cell -->
   <g transform="translate(475,145)">
@@ -63,7 +62,7 @@
     <path d="M47 23L23 47 M117 23L93 47 M187 23L163 47 M257 23L233 47 M47 93L23 117 M117 93L93 117 M187 93L163 117 M257 93L233 117 M47 163L23 187 M117 163L93 187 M187 163L163 187 M257 163L233 187" class="match"/>
     <!-- Every gray edge joins centroids of triangles sharing one primal edge. -->
     <path d="M47 23L93 47 M117 23L163 47 M187 23L233 47 M47 93L93 117 M117 93L163 117 M187 93L233 117 M47 163L93 187 M117 163L163 187 M187 163L233 187 M23 47L47 93 M93 47L117 93 M163 47L187 93 M233 47L257 93 M23 117L47 163 M93 117L117 163 M163 117L187 163 M233 117L257 163" class="dual-edge"/>
-    <!-- Blue nodes are upper-right triangle centroids; gold nodes are lower-left centroids. -->
+    <!-- All graph nodes use the same color; their positions are the primal triangle centroids. -->
     <g class="node-a"><circle cx="47" cy="23" r="7"/><circle cx="117" cy="23" r="7"/><circle cx="187" cy="23" r="7"/><circle cx="257" cy="23" r="7"/><circle cx="47" cy="93" r="7"/><circle cx="117" cy="93" r="7"/><circle cx="187" cy="93" r="7"/><circle cx="257" cy="93" r="7"/><circle cx="47" cy="163" r="7"/><circle cx="117" cy="163" r="7"/><circle cx="187" cy="163" r="7"/><circle cx="257" cy="163" r="7"/></g>
     <g class="node-b"><circle cx="23" cy="47" r="7"/><circle cx="93" cy="47" r="7"/><circle cx="163" cy="47" r="7"/><circle cx="233" cy="47" r="7"/><circle cx="23" cy="117" r="7"/><circle cx="93" cy="117" r="7"/><circle cx="163" cy="117" r="7"/><circle cx="233" cy="117" r="7"/><circle cx="23" cy="187" r="7"/><circle cx="93" cy="187" r="7"/><circle cx="163" cy="187" r="7"/><circle cx="233" cy="187" r="7"/></g>
   </g>
