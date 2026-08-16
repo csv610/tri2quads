@@ -1,12 +1,55 @@
-# Triangles to Quads
+# Tri2Quads
 
-This project converts a triangular OFF mesh into a quad mesh by matching
-adjacent triangles in the mesh dual graph.
+Tri2Quads converts triangular surface meshes into quad-dominant meshes using
+maximum-cardinality matching on the mesh dual graph. It also includes a
+uniform triangular-grid generator, unit tests, and a lightweight benchmark.
+
+In graph theory, a matching is a collection of edges that do not share any
+vertices. A perfect matching is a matching that covers every graph vertex
+exactly once. Here, each graph vertex represents one triangle and each graph
+edge represents two adjacent triangles. Therefore, a perfect matching pairs
+every input triangle with exactly one neighbor; each matched pair becomes one
+quadrilateral. When the mesh cannot be perfectly paired, the algorithm uses a
+maximum-cardinality matching to create as many valid quads as possible and
+keeps the remaining triangles in the output.
+
+## Features
+
+- C++23 implementation with CMake build support
+- OFF mesh input and output
+- Dual-graph construction from triangle adjacency
+- Boost Graph Library maximum-cardinality matching
+- Odd-parity repair by splitting the longest boundary edge
+- Preservation of unmatched triangles in the output
+- Unit tests through CTest
+- Configurable performance benchmark
+
+## Algorithm
+
+Each input triangle is represented by one vertex in the dual graph. Two dual
+vertices are connected when their triangles share a mesh edge. A matched pair
+of adjacent triangles forms one quadrilateral.
+
+Maximum-cardinality matching is used because an arbitrary triangle mesh may
+not admit a perfect matching, even when its total triangle count is even.
+Triangles that cannot be matched are retained as triangular faces in the OFF
+output.
+
+When the input contains an odd number of triangles, the algorithm performs a
+single parity repair before building the dual graph:
+
+1. Find the longest edge incident to exactly one triangle.
+2. Insert its midpoint, which lies on the boundary edge.
+3. Replace the incident triangle with two triangles.
+
+This adds one triangle and changes an odd count to an even count. Even meshes
+are not refined. An odd closed mesh has no boundary edge and is rejected with
+an explanatory error.
 
 ## Requirements
 
 - CMake 3.16 or newer
-- A C++23 compiler
+- A C++23-compatible compiler
 - Boost Graph Library
 
 ## Build
@@ -16,64 +59,118 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ```
 
-This builds:
+The build produces:
 
-- `square_2_triangle`: uniform square-grid triangular mesh generator
-- `perfect_matching_quadmesher`: triangular-to-quad converter
-- `quadmesher_unit_test`: unit test executable
-- `quadmesher_benchmark`: timing benchmark
+| Executable | Purpose |
+| --- | --- |
+| `square_2_triangle` | Generate a uniform triangular grid in OFF format |
+| `perfect_matching_quadmesher` | Convert triangular OFF meshes to quad-dominant OFF meshes |
+| `quadmesher_unit_test` | Run the unit-test executable directly |
+| `quadmesher_benchmark` | Measure mesh conversion performance |
 
-## Generate an input mesh
+## Usage
 
-Generate an `nx` by `ny` uniform grid over the unit square:
+### Generate a triangular OFF mesh
+
+```bash
+./build/square_2_triangle nx ny [output.off]
+```
+
+For example:
 
 ```bash
 ./build/square_2_triangle 100 100 input.off
 ```
 
-Each square is divided into two counter-clockwise triangles. If no output
-filename is supplied, the default is `square_mesh.off`.
+This creates a unit-square grid with `(nx + 1) × (ny + 1)` vertices and
+`2 × nx × ny` counter-clockwise triangles. If `output.off` is omitted, the
+default filename is `square_mesh.off`.
 
-## Convert triangles to quads
+The generator also accepts interactive input:
+
+```bash
+./build/square_2_triangle
+```
+
+### Convert triangles to quads
 
 ```bash
 ./build/perfect_matching_quadmesher input.off output.off
 ```
 
-The converter:
+The output contains matched quadrilaterals as four-vertex OFF faces. Any
+unmatched triangles are written as three-vertex OFF faces rather than being
+discarded.
 
-1. Builds the dual graph, with one graph vertex per triangle.
-2. Connects graph vertices for triangles sharing an edge.
-3. Runs Boost's maximum-cardinality matching algorithm.
-4. Converts matched triangle pairs into quads.
-5. Writes unmatched triangles as triangular OFF faces.
+### End-to-end example
 
-If the input has an odd number of triangles, the longest boundary edge is
-split. Its midpoint lies on the boundary, and its incident triangle is
-replaced by two triangles. This adds one triangle and changes the count to
-even. Even meshes are not refined.
+```bash
+./build/square_2_triangle 100 100 input.off
+./build/perfect_matching_quadmesher input.off output.off
+```
 
-## Tests
+## Testing
+
+Run the complete CTest suite:
 
 ```bash
 ctest --test-dir build --output-on-failure
 ```
 
-The unit tests verify that even meshes are not refined and that odd meshes
-split the longest boundary edge before matching.
+The unit tests cover:
 
-## Benchmark
+- No refinement for an even triangle mesh
+- Longest-boundary-edge selection for odd meshes
+- Boundary midpoint placement
+- Successful matching of the repaired mesh
 
-Run the benchmark on an even grid:
+## Benchmarking
+
+Benchmark an even `100 × 100` grid for five iterations:
 
 ```bash
 ./build/quadmesher_benchmark 100 100 5
 ```
 
-To benchmark the odd-parity refinement path, add `odd`:
+Benchmark the odd-parity repair path:
 
 ```bash
 ./build/quadmesher_benchmark 100 100 5 odd
 ```
 
-The arguments are `nx`, `ny`, `iterations`, and the optional `odd` mode.
+The arguments are:
+
+```text
+quadmesher_benchmark [nx] [ny] [iterations] [odd]
+```
+
+The benchmark reports average, minimum, and maximum conversion time, along
+with the number of generated quads and unmatched triangles.
+
+## Input and output format
+
+The tools use the standard OFF format:
+
+```text
+OFF
+<vertex-count> <face-count> <edge-count>
+<x> <y> <z>
+...
+<face-size> <vertex-index> ...
+```
+
+The converter accepts triangular faces and tolerates polygonal input faces by
+fan-triangulating them while reading. Output faces are triangles or quads.
+
+## Project layout
+
+```text
+.
+├── CMakeLists.txt
+├── README.md
+├── perfect_matching_quadmesher.cpp
+├── quadmesher_benchmark.cpp
+├── square_2_triangle.cpp
+└── tests/
+    └── quadmesher_unit_test.cpp
+```
