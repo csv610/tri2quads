@@ -176,6 +176,10 @@ fan-triangulating them while reading. Output faces are triangles or quads.
 .
 ├── CMakeLists.txt
 ├── README.md
+├── off_io.cpp
+├── off_io.hpp
+├── quadmesher.cpp
+├── quadmesher.hpp
 ├── perfect_matching_quadmesher.cpp
 ├── quadmesher_benchmark.cpp
 ├── square_2_triangle.cpp

@@ -1,10 +1,4 @@
-// Unit tests for perfect_matching_quadmesher.cpp.
-// The implementation currently contains the OFF command-line entry point, so
-// rename that entry point while including the implementation for this small
-// self-contained test executable.
-#define main quadmesher_command_line_main
-#include "../perfect_matching_quadmesher.cpp"
-#undef main
+#include "../quadmesher.hpp"
 
 #include <cassert>
 #include <cmath>

@@ -6,9 +6,7 @@
 // Example:
 //   quadmesher_benchmark 100 100 5 odd
 
-#define main quadmesher_command_line_main
-#include "perfect_matching_quadmesher.cpp"
-#undef main
+#include "quadmesher.hpp"
 
 #include <algorithm>
 #include <chrono>
