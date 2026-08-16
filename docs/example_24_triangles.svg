@@ -51,19 +51,21 @@
   <circle cx="145" cy="438" r="6" fill="#60a5fa"/><text x="158" y="443" class="small">triangle A</text>
   <circle cx="245" cy="438" r="6" fill="#fbbf24"/><text x="258" y="443" class="small">triangle B</text>
 
-  <text x="650" y="99" text-anchor="middle" class="heading">Dual graph and matching</text>
-  <text x="650" y="120" text-anchor="middle" class="small">Edges connect triangles sharing a mesh edge</text>
+  <text x="650" y="99" text-anchor="middle" class="heading">Dual graph on the primal mesh</text>
+  <text x="650" y="120" text-anchor="middle" class="small">Nodes are triangle centroids; edges cross shared primal edges</text>
 
   <!-- dual graph: 12 cells, two nodes per cell -->
-  <g transform="translate(515,155)">
-    <!-- adjacency edges inside cells and between neighboring cells -->
-    <!-- One purple edge pairs the two triangles in every primal cell. -->
-    <path d="M23 23L46 46 M93 23L116 46 M163 23L186 46 M233 23L256 46 M23 93L46 116 M93 93L116 116 M163 93L186 116 M233 93L256 116 M23 163L46 186 M93 163L116 186 M163 163L186 186 M233 163L256 186" class="match"/>
-    <!-- Cross-cell dual adjacencies. Every path corresponds to one shared primal edge. -->
-    <path d="M46 46L93 23 M116 46L163 23 M186 46L233 23 M46 116L93 93 M116 116L163 93 M186 116L233 93 M46 186L93 163 M116 186L163 163 M186 186L233 163 M23 93L46 46 M93 93L116 46 M163 93L186 46 M233 93L256 46 M23 163L46 116 M93 163L116 116 M163 163L186 116 M233 163L256 116" class="dual-edge"/>
-    <!-- Blue nodes are lower-right triangles; gold nodes are upper-left triangles. -->
-    <g class="node-a"><circle cx="46" cy="46" r="7"/><circle cx="116" cy="46" r="7"/><circle cx="186" cy="46" r="7"/><circle cx="256" cy="46" r="7"/><circle cx="46" cy="116" r="7"/><circle cx="116" cy="116" r="7"/><circle cx="186" cy="116" r="7"/><circle cx="256" cy="116" r="7"/><circle cx="46" cy="186" r="7"/><circle cx="116" cy="186" r="7"/><circle cx="186" cy="186" r="7"/><circle cx="256" cy="186" r="7"/></g>
-    <g class="node-b"><circle cx="23" cy="23" r="7"/><circle cx="93" cy="23" r="7"/><circle cx="163" cy="23" r="7"/><circle cx="233" cy="23" r="7"/><circle cx="23" cy="93" r="7"/><circle cx="93" cy="93" r="7"/><circle cx="163" cy="93" r="7"/><circle cx="233" cy="93" r="7"/><circle cx="23" cy="163" r="7"/><circle cx="93" cy="163" r="7"/><circle cx="163" cy="163" r="7"/><circle cx="233" cy="163" r="7"/></g>
+  <g transform="translate(475,145)">
+    <!-- The primal triangles are shown faintly underneath the dual graph. -->
+    <path d="M0 0H280V210H0Z M70 0V210 M140 0V210 M210 0V210 M0 70H280 M0 140H280" class="mesh-line" opacity=".45"/>
+    <path d="M0 0L70 70 M70 0L140 70 M140 0L210 70 M210 0L280 70 M0 70L70 140 M70 70L140 140 M140 70L210 140 M210 70L280 140 M0 140L70 210 M70 140L140 210 M140 140L210 210 M210 140L280 210" class="diag" opacity=".55"/>
+    <!-- Purple edges pair the two centroid nodes in every primal cell. -->
+    <path d="M47 23L23 47 M117 23L93 47 M187 23L163 47 M257 23L233 47 M47 93L23 117 M117 93L93 117 M187 93L163 117 M257 93L233 117 M47 163L23 187 M117 163L93 187 M187 163L163 187 M257 163L233 187" class="match"/>
+    <!-- Every gray edge joins centroids of triangles sharing one primal edge. -->
+    <path d="M47 23L93 47 M117 23L163 47 M187 23L233 47 M47 93L93 117 M117 93L163 117 M187 93L233 117 M47 163L93 187 M117 163L163 187 M187 163L233 187 M23 47L47 93 M93 47L117 93 M163 47L187 93 M233 47L257 93 M23 117L47 163 M93 117L117 163 M163 117L187 163 M233 117L257 163" class="dual-edge"/>
+    <!-- Blue nodes are upper-right triangle centroids; gold nodes are lower-left centroids. -->
+    <g class="node-a"><circle cx="47" cy="23" r="7"/><circle cx="117" cy="23" r="7"/><circle cx="187" cy="23" r="7"/><circle cx="257" cy="23" r="7"/><circle cx="47" cy="93" r="7"/><circle cx="117" cy="93" r="7"/><circle cx="187" cy="93" r="7"/><circle cx="257" cy="93" r="7"/><circle cx="47" cy="163" r="7"/><circle cx="117" cy="163" r="7"/><circle cx="187" cy="163" r="7"/><circle cx="257" cy="163" r="7"/></g>
+    <g class="node-b"><circle cx="23" cy="47" r="7"/><circle cx="93" cy="47" r="7"/><circle cx="163" cy="47" r="7"/><circle cx="233" cy="47" r="7"/><circle cx="23" cy="117" r="7"/><circle cx="93" cy="117" r="7"/><circle cx="163" cy="117" r="7"/><circle cx="233" cy="117" r="7"/><circle cx="23" cy="187" r="7"/><circle cx="93" cy="187" r="7"/><circle cx="163" cy="187" r="7"/><circle cx="233" cy="187" r="7"/></g>
   </g>
   <text x="650" y="405" text-anchor="middle" class="label">Purple edges form a matching</text>
   <text x="650" y="430" text-anchor="middle" class="small">Interior triangle nodes have degree 3; boundary nodes have degree 1 or 2</text>
