@@ -21,6 +21,7 @@ This builds:
 - `square_2_triangle`: uniform square-grid triangular mesh generator
 - `perfect_matching_quadmesher`: triangular-to-quad converter
 - `quadmesher_unit_test`: unit test executable
+- `quadmesher_benchmark`: timing benchmark
 
 ## Generate an input mesh
 
@@ -60,3 +61,19 @@ ctest --test-dir build --output-on-failure
 
 The unit tests verify that even meshes are not refined and that odd meshes
 split the longest boundary edge before matching.
+
+## Benchmark
+
+Run the benchmark on an even grid:
+
+```bash
+./build/quadmesher_benchmark 100 100 5
+```
+
+To benchmark the odd-parity refinement path, add `odd`:
+
+```bash
+./build/quadmesher_benchmark 100 100 5 odd
+```
+
+The arguments are `nx`, `ny`, `iterations`, and the optional `odd` mode.

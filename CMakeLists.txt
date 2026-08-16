@@ -26,3 +26,8 @@ target_include_directories(quadmesher_unit_test PRIVATE
   ${Boost_INCLUDE_DIRS}
 )
 add_test(NAME quadmesher_unit_test COMMAND quadmesher_unit_test)
+
+add_executable(quadmesher_benchmark quadmesher_benchmark.cpp)
+target_include_directories(quadmesher_benchmark PRIVATE
+  ${Boost_INCLUDE_DIRS}
+)
