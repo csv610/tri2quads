@@ -58,7 +58,8 @@
   <g transform="translate(515,155)">
     <!-- adjacency edges inside cells and between neighboring cells -->
     <path d="M18 18L42 42 M88 18L112 42 M158 18L182 42 M228 18L252 42 M18 88L42 112 M88 88L112 112 M158 88L182 112 M228 88L252 112 M18 158L42 182 M88 158L112 182 M158 158L182 182 M228 158L252 182" class="match"/>
-    <path d="M42 42L88 18 M112 42L158 18 M182 42L228 18 M42 112L88 88 M112 112L158 88 M182 112L228 88 M42 182L88 158 M112 182L158 158 M182 182L228 158 M18 88L18 42 M88 88L88 42 M158 88L158 42 M228 88L228 42 M18 158L18 112 M88 158L88 112 M158 158L158 112 M228 158L228 112" class="dual-edge"/>
+    <!-- Cross-cell dual adjacencies for the common lower-left to upper-right diagonal. -->
+    <path d="M18 18L112 42 M88 18L182 42 M158 18L252 42 M18 88L112 112 M88 88L182 112 M158 88L252 112 M18 158L112 182 M88 158L182 182 M158 158L252 182 M42 42L18 88 M112 42L88 88 M182 42L158 88 M252 42L228 88 M42 112L18 158 M112 112L88 158 M182 112L158 158 M252 112L228 158" class="dual-edge"/>
     <g class="node-a"><circle cx="18" cy="18" r="7"/><circle cx="88" cy="18" r="7"/><circle cx="158" cy="18" r="7"/><circle cx="228" cy="18" r="7"/><circle cx="18" cy="88" r="7"/><circle cx="88" cy="88" r="7"/><circle cx="158" cy="88" r="7"/><circle cx="228" cy="88" r="7"/><circle cx="18" cy="158" r="7"/><circle cx="88" cy="158" r="7"/><circle cx="158" cy="158" r="7"/><circle cx="228" cy="158" r="7"/></g>
     <g class="node-b"><circle cx="42" cy="42" r="7"/><circle cx="112" cy="42" r="7"/><circle cx="182" cy="42" r="7"/><circle cx="252" cy="42" r="7"/><circle cx="42" cy="112" r="7"/><circle cx="112" cy="112" r="7"/><circle cx="182" cy="112" r="7"/><circle cx="252" cy="112" r="7"/><circle cx="42" cy="182" r="7"/><circle cx="112" cy="182" r="7"/><circle cx="182" cy="182" r="7"/><circle cx="252" cy="182" r="7"/></g>
   </g>
