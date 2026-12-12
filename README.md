@@ -32,6 +32,25 @@ keeps the remaining triangles in the output.
 - Unit tests through CTest
 - Configurable performance benchmark
 
+## Architecture
+
+The implementation is organized into a reusable core library and thin
+application layers:
+
+| Component | Responsibility |
+| --- | --- |
+| `quadmesher.hpp/.cpp` | Mesh data types, validation, parity repair, dual-graph construction, matching, and quad extraction |
+| `off_io.hpp/.cpp` | OFF parsing, polygon fan triangulation, and OFF serialization |
+| `perfect_matching_quadmesher.cpp` | Command-line interface for file conversion |
+| `square_2_triangle.cpp` | Uniform triangular-grid generation |
+| `quadmesher_benchmark.cpp` | Performance measurement |
+| `tests/quadmesher_unit_test.cpp` | Core behavior tests |
+
+`quadmesher_core` is the CMake library target shared by the converter,
+benchmark, and unit tests. The core API is declared in `quadmesher.hpp`, so
+applications can use the conversion algorithm without depending on the CLI or
+OFF file handling.
+
 ## Algorithm
 
 Each input triangle is represented by one vertex in the dual graph. Two dual
@@ -69,8 +88,9 @@ cmake --build build --parallel
 
 The build produces:
 
-| Executable | Purpose |
+| Library/Executable | Purpose |
 | --- | --- |
+| `quadmesher_core` | Reusable triangle-to-quad conversion and OFF I/O library |
 | `square_2_triangle` | Generate a uniform triangular grid in OFF format |
 | `perfect_matching_quadmesher` | Convert triangular OFF meshes to quad-dominant OFF meshes |
 | `quadmesher_unit_test` | Run the unit-test executable directly |
